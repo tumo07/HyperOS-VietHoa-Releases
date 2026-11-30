@@ -1,12 +1,12 @@
 {
     "schemaVersion":  1,
     "app":  {
-                "versionCode":  104,
-                "versionName":  "1.0.4-lifeline",
-                "apkUrl":  "https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.4-lifeline/HyperOS-VietHoa-v1.0.4-lifeline-tumo07-release.apk",
-                "apkSha256":  "12f1f46cb3ebb2ec162cae0c6a89fa580f1273ac4af59da15b4c729d1ea23dc2",
-                "changelogVi":  "Phát hành v1.0.4-lifeline: tự nhận diện máy gập/Pad \u0026 phiên bản HyperOS 1/2/3, kho theme cộng đồng xác minh SHA-256, tăng độ bền toàn app.",
-                "changelogEn":  "Release v1.0.4-lifeline: foldable/pad and HyperOS 1/2/3 auto-detection, SHA-256 verified community theme catalog, app-wide resilience hardening.",
+                "versionCode":  105,
+                "versionName":  "1.0.5-lifeline",
+                "apkUrl":  "https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.5-lifeline/HyperOS-VietHoa-v1.0.5-lifeline-tumo07-release.apk",
+                "apkSha256":  "429e15ecbbb1faa735dd82b32910de7fbc23d3f370c88263c4b6f852abc53927",
+                "changelogVi":  "Phát hành v1.0.5-lifeline: tự nhận diện máy gập/Pad \u0026 phiên bản HyperOS 1/2/3, kho theme cộng đồng xác minh SHA-256, tăng độ bền toàn app.",
+                "changelogEn":  "Release v1.0.5-lifeline: foldable/pad and HyperOS 1/2/3 auto-detection, SHA-256 verified community theme catalog, app-wide resilience hardening.",
                 "mandatory":  false
             },
     "hotConfig":  {
