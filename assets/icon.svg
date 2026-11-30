@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">HyperOS Viet Hoa App Icon - Diacritic Chevron V</title>
+  <rect x="0" y="0" width="256" height="256" rx="60" ry="60" fill="#0D84FF"/>
+  <g id="symbol">
+    <path fill="#FFFFFF" d="M 93 74 L 128 54 L 163 74 L 163 92 L 128 72 L 93 92 Z"/>
+    <path fill="#FFFFFF" d="M 70 106 L 98 106 L 128 158 L 158 106 L 186 106 L 134 196 L 122 196 Z"/>
+  </g>
+</svg>
