@@ -4,13 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>HyperOS Việt Hóa · Lifeline Build bởi tumo07</title>
-  <meta name="description" content="HyperOS Việt Hóa Lifeline Build bởi tumo07: lọc .mtz theo resources.arsc, chống lag Home, giữ lịch âm và bảo vệ thông báo FCM trên Xiaomi HyperOS China ROM.">
-  <meta name="theme-color" content="#0f1f10">
+  <meta name="description" content="HyperOS Việt Hóa Lifeline Build bởi tumo07: giao diện HyperOS 1st-party tự động Sáng/Tối OLED, lọc .mtz theo resources.arsc và bảo vệ thông báo FCM.">
+  <meta id="themeColorMeta" name="theme-color" content="#f7f7f7">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var pref = localStorage.getItem('vh_theme') || 'auto';
+        var dark = pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        d.setAttribute('data-theme', dark ? 'dark' : 'light');
+        d.setAttribute('data-theme-pref', pref);
+        var m = document.getElementById('themeColorMeta');
+        if (m) m.setAttribute('content', dark ? '#000000' : '#f7f7f7');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -25,8 +38,9 @@
         <a href="#huong-dan" data-i18n="nav_guide">Hướng dẫn</a>
         <a href="#hoi-dap" data-i18n="nav_faq">Hỏi đáp</a>
         <a href="#xac-minh" data-i18n="nav_verify">Xác minh</a>
+        <button id="themeToggle" class="lang-btn" type="button" aria-label="Chuyển chế độ Sáng hoặc Tối theo thiết bị">Tự động</button>
         <button id="langToggle" class="lang-btn" type="button" aria-label="Chuyển ngôn ngữ Việt hoặc Anh">EN</button>
-        <a id="navDownloadBtn" class="btn btn-accent btn-compact" href="https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.1-lifeline/HyperOS-VietHoa-v1.0.1-lifeline-tumo07-release.apk" data-i18n="nav_download">Tải APK</a>
+        <a id="navDownloadBtn" class="btn btn-accent btn-compact" href="https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.2-lifeline/HyperOS-VietHoa-v1.0.2-lifeline-tumo07-release.apk" data-i18n="nav_download">Tải APK</a>
       </nav>
     </div>
   </header>
@@ -39,7 +53,7 @@
           <h1 id="heroHeading" class="hero-title">
             <span class="split-left line-mask"><span data-line style="--i:0" data-i18n="hero_left">HyperOS</span></span>
             <span class="hero-frame" data-open>
-              <video id="heroReelVideo" src="assets/demo-loop.mp4" poster="assets/screens/screen-auto.png" muted autoplay loop playsinline preload="metadata" width="480" height="1120" aria-label="Bản ghi 5 màn hình HyperOS Việt Hóa trên Xiaomi MIX Fold 4"></video>
+              <video id="heroReelVideo" src="assets/demo-loop.mp4" poster="assets/screens/screen-auto.png" muted autoplay loop playsinline preload="metadata" width="480" height="1120" aria-label="Bản ghi 5 màn hình HyperOS Việt Hóa Sáng và Tối OLED trên Xiaomi MIX Fold 4"></video>
             </span>
             <span class="split-right line-mask"><span data-line style="--i:1" data-i18n="hero_right">Việt Hóa</span></span>
           </h1>
@@ -47,16 +61,16 @@
 
         <div class="hero-meta">
           <p class="hero-lead" data-load style="--d:360ms" data-i18n="hero_lead">
-            LIFELINE BUILD bởi tumo07: Việt hóa sạch cho HyperOS China ROM, lọc gói .mtz chống lag Home và bảo vệ thông báo FCM. Không bảo đảm hỗ trợ lâu dài.
+            LIFELINE BUILD bởi tumo07: Việt hóa sạch cho HyperOS China ROM với giao diện chuẩn Xiaomi 1st-party tự nhận Dark Mode, lọc .mtz chống lag Home và bảo vệ thông báo FCM. Không bảo đảm hỗ trợ lâu dài.
           </p>
           <div class="hero-actions" data-load style="--d:440ms">
-            <a id="heroDownloadBtn" class="btn btn-accent" href="https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.1-lifeline/HyperOS-VietHoa-v1.0.1-lifeline-tumo07-release.apk">
-              <span data-i18n="cta_download">Tải APK v1.0.1-lifeline</span>
+            <a id="heroDownloadBtn" class="btn btn-accent" href="https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.2-lifeline/HyperOS-VietHoa-v1.0.2-lifeline-tumo07-release.apk">
+              <span data-i18n="cta_download">Tải APK v1.0.2-lifeline</span>
             </a>
             <a class="link-plain" href="#xac-minh" data-i18n="cta_verify">Xác minh SHA-256</a>
           </div>
           <p class="hero-spec" data-load style="--d:520ms">
-            <span id="liveVersionMeta">v1.0.1-lifeline (101) · HotConfig v1 · 2,55 MB · Android 7–15</span>
+            <span id="liveVersionMeta">v1.0.2-lifeline (102) · HotConfig v1 · 2,56 MB · Android 7–15</span>
           </p>
         </div>
       </div>
@@ -158,7 +172,7 @@
               <span data-i18n="how_1_body">Cài APK HyperOS Việt Hóa từ nút tải phía trên và bật Shizuku qua Gỡ lỗi không dây để cấp quyền shell UID 2000 mà không cần root.</span>
             </p>
             <figure class="evidence-frame" data-reveal>
-              <img src="assets/screens/screen-bridge.png" alt="Màn hình Cầu nối Shizuku và kiểm tra toàn vẹn libvhguard.so" width="640" height="1493" loading="lazy">
+              <img src="assets/screens/screen-bridge.png" data-screen-base="bridge" alt="Màn hình Cầu nối Shizuku và kiểm tra toàn vẹn libvhguard.so" width="640" height="1493" loading="lazy">
             </figure>
           </li>
 
@@ -168,7 +182,7 @@
               <span data-i18n="how_2_body">Chọn các tệp .mtz nguồn. Công cụ tự bỏ framework-res và com.miui.core gây khựng trang chủ, đối chiếu chuỗi trong APK thật trên máy và đóng gói preview JPEG chuẩn Fold/Pad.</span>
             </p>
             <figure class="evidence-frame" data-reveal>
-              <img src="assets/screens/screen-mtz.png" alt="Màn hình Tối ưu và Nạp gói .MTZ vào Chủ đề" width="640" height="1493" loading="lazy">
+              <img src="assets/screens/screen-mtz.png" data-screen-base="mtz" alt="Màn hình Tối ưu và Nạp gói .MTZ vào Chủ đề" width="640" height="1493" loading="lazy">
             </figure>
           </li>
 
@@ -178,7 +192,7 @@
               <span data-i18n="how_3_body">Đặt system_locales thành vi-VN,en-US kèm bản sao lưu tự động để hoàn nguyên một chạm, đồng thời ép tiếng Anh riêng cho Thư viện và Thời tiết bằng ArabFix.</span>
             </p>
             <figure class="evidence-frame" data-reveal>
-              <img src="assets/screens/screen-locale.png" alt="Màn hình Ngôn ngữ Hệ thống và ArabFix" width="640" height="1493" loading="lazy">
+              <img src="assets/screens/screen-locale.png" data-screen-base="locale" alt="Màn hình Ngôn ngữ Hệ thống và ArabFix" width="640" height="1493" loading="lazy">
             </figure>
           </li>
 
@@ -188,7 +202,7 @@
               <span data-i18n="how_4_body">Kích hoạt FCMGuard để bảo vệ danh sách MILLET_NO_RESTRICT_APP cho GMS, Zalo, Messenger và tự nhận bản cập nhật OTA mới ngay trong ứng dụng.</span>
             </p>
             <figure class="evidence-frame" data-reveal>
-              <img src="assets/screens/screen-notif.png" alt="Màn hình Thông báo FCMGuard và tinh chỉnh China ROM" width="640" height="1493" loading="lazy">
+              <img src="assets/screens/screen-notif.png" data-screen-base="notif" alt="Màn hình Thông báo FCMGuard và tinh chỉnh China ROM" width="640" height="1493" loading="lazy">
             </figure>
           </li>
         </ol>
@@ -302,7 +316,7 @@
         <div class="verify-details" data-reveal>
           <div class="verify-row">
             <span class="verify-label" data-i18n="verify_apk_label">Mã SHA-256 bản phát hành chính thức:</span>
-            <code id="expectedApkSha">622b0fa48556404d4997670c588218d3ddeabe4768e6e7f801fcc81b306a1ba7</code>
+            <code id="expectedApkSha">3cc92c20aaa59f5e98a6eadc4f45802bfcface4b2b10d6934f270c36c2a1da31</code>
           </div>
           <div class="verify-row">
             <span class="verify-label" data-i18n="verify_cert_label">Chứng chỉ ký RSA-4096 (SHA-256):</span>
@@ -335,7 +349,7 @@
         </div>
         <div class="footer-tile tile-meta" data-reveal>
           <p class="tile-label" data-i18n="footer_channel_lbl">Kênh phát hành</p>
-          <p id="footerVersionText" class="tile-text">v1.0.1-lifeline (101)</p>
+          <p id="footerVersionText" class="tile-text">v1.0.2-lifeline (102)</p>
           <p class="tile-text">HyperOS 2 / 3 · SDK 24–35</p>
         </div>
         <div class="footer-tile tile-repo" data-reveal>
@@ -348,7 +362,7 @@
         <div class="footer-tile tile-wordmark" data-reveal>
           <span class="footer-brand">HyperOS Việt Hóa</span>
         </div>
-        <a id="footerDownloadTile" class="footer-tile tile-accent-cta" href="https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.1-lifeline/HyperOS-VietHoa-v1.0.1-lifeline-tumo07-release.apk" data-reveal>
+        <a id="footerDownloadTile" class="footer-tile tile-accent-cta" href="https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.2-lifeline/HyperOS-VietHoa-v1.0.2-lifeline-tumo07-release.apk" data-reveal>
           <span class="tile-cta-label" data-i18n="footer_download_cta">Tải APK mới nhất</span>
           <svg class="cta-arrow" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
             <path d="M12 36L36 12M18 12H36V30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter" />

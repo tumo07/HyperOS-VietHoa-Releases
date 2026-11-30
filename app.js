@@ -4,12 +4,12 @@
   const FALLBACK_MANIFEST = {
     schemaVersion: 1,
     app: {
-      versionCode: 101,
-      versionName: '1.0.1-lifeline',
-      apkUrl: 'https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.1-lifeline/HyperOS-VietHoa-v1.0.1-lifeline-tumo07-release.apk',
-      apkSha256: '622b0fa48556404d4997670c588218d3ddeabe4768e6e7f801fcc81b306a1ba7',
-      changelogVi: 'Phát hành v1.0.1-lifeline: tự động cập nhật OTA an toàn qua Shizuku/FileProvider, Hot-Config và banner LIFELINE BUILD.',
-      changelogEn: 'Release v1.0.1-lifeline: verified OTA in-place auto-update via Shizuku/FileProvider, Hot-Config, and LIFELINE BUILD banner.'
+      versionCode: 102,
+      versionName: '1.0.2-lifeline',
+      apkUrl: 'https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.2-lifeline/HyperOS-VietHoa-v1.0.2-lifeline-tumo07-release.apk',
+      apkSha256: '3cc92c20aaa59f5e98a6eadc4f45802bfcface4b2b10d6934f270c36c2a1da31',
+      changelogVi: 'Phát hành v1.0.2-lifeline: thiết kế lại giao diện chuẩn Xiaomi HyperOS 1st-party và tự động chuyển Sáng/Tối OLED theo thiết bị.',
+      changelogEn: 'Release v1.0.2-lifeline: Xiaomi 1st-party HyperOS UI redesign with automatic system Light/OLED Dark theme detection.'
     },
     hotConfig: { configVersion: 1 }
   };
@@ -17,6 +17,19 @@
   let currentLang = 'vi';
   let activeExpectedSha = FALLBACK_MANIFEST.app.apkSha256;
   let activeScreenKey = 'auto';
+  let themePref = 'auto';
+
+  try {
+    const saved = localStorage.getItem('vh_theme');
+    if (saved === 'light' || saved === 'dark' || saved === 'auto') {
+      themePref = saved;
+    }
+  } catch (_ignored) {}
+
+  const THEME_LABELS = {
+    vi: { auto: 'Tự động', dark: 'Tối', light: 'Sáng' },
+    en: { auto: 'Auto', dark: 'Dark', light: 'Light' }
+  };
 
   const I18N = {
     vi: {
@@ -27,10 +40,11 @@
       nav_download: 'Tải APK',
       hero_left: 'HyperOS',
       hero_right: 'Việt Hóa',
-      hero_lead: 'LIFELINE BUILD bởi tumo07: Việt hóa sạch cho HyperOS China ROM, lọc gói .mtz chống lag Home và bảo vệ thông báo FCM. Không bảo đảm hỗ trợ lâu dài.',
+      hero_lead: 'LIFELINE BUILD bởi tumo07: Việt hóa sạch cho HyperOS China ROM với giao diện chuẩn Xiaomi 1st-party tự nhận Dark Mode, lọc .mtz chống lag Home và bảo vệ thông báo FCM. Không bảo đảm hỗ trợ lâu dài.',
+      cta_download: 'Tải APK v1.0.2-lifeline',
       cta_verify: 'Xác minh SHA-256',
       showcase_title: 'Thực thi trên máy thật',
-      showcase_desc: 'Kiểm thử trực tiếp trên Xiaomi MIX Fold 4 (24072PX77C). Chuyển tab hoặc bật tắt bộ lọc bên dưới để xem cơ chế tối ưu hoạt động thế nào.',
+      showcase_desc: 'Kiểm thử trực tiếp trên Xiaomi MIX Fold 4 (24072PX77C) cả chế độ Sáng lẫn Tối OLED. Chuyển tab hoặc bật tắt bộ lọc bên dưới để xem cơ chế tối ưu hoạt động thế nào.',
       tab_auto: 'Tự động',
       tab_mtz: 'Theme MTZ',
       tab_locale: 'Ngôn ngữ',
@@ -82,10 +96,11 @@
       nav_download: 'Get APK',
       hero_left: 'HyperOS',
       hero_right: 'Viet Hoa',
-      hero_lead: 'LIFELINE BUILD by tumo07: clean localization for HyperOS China ROMs, on-device resources.arsc pruning to stop Home lag, and FCM watchdog protection. Support is not guaranteed.',
+      hero_lead: 'LIFELINE BUILD by tumo07: clean Xiaomi 1st-party localization with automatic Light/OLED Dark theme detection, on-device resources.arsc pruning, and FCM watchdog protection. Support is not guaranteed.',
+      cta_download: 'Download APK v1.0.2-lifeline',
       cta_verify: 'Verify SHA-256',
       showcase_title: 'Verified on hardware',
-      showcase_desc: 'Tested on a Xiaomi MIX Fold 4 profile (24072PX77C). Switch tabs or toggle optimizer filters below to inspect real behavior.',
+      showcase_desc: 'Tested on a Xiaomi MIX Fold 4 profile (24072PX77C) in both Light and OLED Dark modes. Switch tabs or toggle filters below to inspect real behavior.',
       tab_auto: 'Auto',
       tab_mtz: 'Theme MTZ',
       tab_locale: 'Locale',
@@ -133,7 +148,7 @@
 
   const SCREEN_DATA = {
     auto: {
-      src: 'assets/screens/screen-auto.png',
+      base: 'auto',
       altVi: 'Màn hình Tự động 8 bước Việt hóa HyperOS',
       altEn: '8-step Auto Rescue pipeline screen',
       titleVi: 'Pipeline 8 bước khép kín',
@@ -142,7 +157,7 @@
       noteEn: 'Verifies libvhguard.so integrity, backs up original locales, prunes .mtz packs against live resources.arsc, and stages directly to .data/ via Shizuku.'
     },
     mtz: {
-      src: 'assets/screens/screen-mtz.png',
+      base: 'mtz',
       altVi: 'Màn hình Tối ưu và Nạp gói .MTZ',
       altEn: 'MTZ Optimizer and Stager screen',
       titleVi: 'Tối ưu & Nạp .MTZ vào .data/',
@@ -151,7 +166,7 @@
       noteEn: 'Preserves string/plurals only, strips crash-prone drawables, retains first-match lunar calendar entries, and mirrors Light/Dark XML.'
     },
     locale: {
-      src: 'assets/screens/screen-locale.png',
+      base: 'locale',
       altVi: 'Màn hình Ngôn ngữ Hệ thống và ArabFix',
       altEn: 'System Locale & ArabFix screen',
       titleVi: 'Ngôn ngữ & ArabFix một chạm',
@@ -160,7 +175,7 @@
       noteEn: 'Sets vi-VN,en-US with automatic original backup and forces per-app en-US locale on com.miui.gallery and com.miui.weather2.'
     },
     notif: {
-      src: 'assets/screens/screen-notif.png',
+      base: 'notif',
       altVi: 'Màn hình Thông báo FCMGuard và Tinh chỉnh',
       altEn: 'Notifications, FCMGuard & China ROM tweaks screen',
       titleVi: 'Khiên thông báo FCMGuard MIT',
@@ -169,7 +184,7 @@
       noteEn: 'Keeps Google Play Services and messaging apps inside MILLET_NO_RESTRICT_APP, kicks FCM heartbeats, and safely locks Gboard.'
     },
     bridge: {
-      src: 'assets/screens/screen-bridge.png',
+      base: 'bridge',
       altVi: 'Màn hình Cầu nối Shizuku, OTA và Bảo mật Native',
       altEn: 'Shizuku Bridge, OTA & Native Guard screen',
       titleVi: 'Cầu nối Shizuku, OTA & Native Guard',
@@ -178,6 +193,48 @@
       noteEn: 'Displays live libvhguard.so verification (flags 0x0), mDNS Wireless Debugging port discovery, and verified in-place OTA checks.'
     }
   };
+
+  function resolveTheme() {
+    if (themePref === 'dark') return 'dark';
+    if (themePref === 'light') return 'light';
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+
+  function screenAssetPath(baseName) {
+    const suffix = resolveTheme() === 'dark' ? '-dark' : '';
+    return `assets/screens/screen-${baseName}${suffix}.png`;
+  }
+
+  function applyTheme(nextPref) {
+    if (nextPref === 'light' || nextPref === 'dark' || nextPref === 'auto') {
+      themePref = nextPref;
+      try {
+        localStorage.setItem('vh_theme', themePref);
+      } catch (_ignored) {}
+    }
+
+    const resolved = resolveTheme();
+    document.documentElement.setAttribute('data-theme', resolved);
+    document.documentElement.setAttribute('data-theme-pref', themePref);
+
+    const meta = document.getElementById('themeColorMeta');
+    if (meta) meta.setAttribute('content', resolved === 'dark' ? '#000000' : '#f7f7f7');
+
+    const toggleBtn = document.getElementById('themeToggle');
+    if (toggleBtn) toggleBtn.textContent = THEME_LABELS[currentLang][themePref];
+
+    const heroVideo = document.getElementById('heroReelVideo');
+    if (heroVideo) {
+      heroVideo.setAttribute('poster', screenAssetPath('auto'));
+    }
+
+    document.querySelectorAll('img[data-screen-base]').forEach((img) => {
+      const base = img.getAttribute('data-screen-base');
+      if (base) img.src = screenAssetPath(base);
+    });
+
+    updateDemoStage(activeScreenKey);
+  }
 
   function applyLanguage(lang) {
     currentLang = lang === 'en' ? 'en' : 'vi';
@@ -191,6 +248,8 @@
     });
     const langBtn = document.getElementById('langToggle');
     if (langBtn) langBtn.textContent = currentLang === 'vi' ? 'EN' : 'VI';
+    const themeBtn = document.getElementById('themeToggle');
+    if (themeBtn) themeBtn.textContent = THEME_LABELS[currentLang][themePref];
     updateDemoStage(activeScreenKey);
     updateInteractiveMetrics();
   }
@@ -202,7 +261,7 @@
     const title = document.getElementById('demoScreenTitle');
     const note = document.getElementById('demoScreenNote');
     if (img) {
-      img.src = item.src;
+      img.src = screenAssetPath(item.base);
       img.alt = currentLang === 'en' ? item.altEn : item.altVi;
     }
     if (title) title.textContent = currentLang === 'en' ? item.titleEn : item.titleVi;
@@ -264,7 +323,7 @@
 
       const meta = document.getElementById('liveVersionMeta');
       const hotVer = hot && hot.configVersion ? hot.configVersion : 1;
-      if (meta) meta.textContent = `${vLabel} (${app.versionCode}) · HotConfig v${hotVer} · Android 7–15`;
+      if (meta) meta.textContent = `${vLabel} (${app.versionCode}) · HotConfig v${hotVer} · 2,56 MB · Android 7–15`;
 
       const footerVer = document.getElementById('footerVersionText');
       if (footerVer) footerVer.textContent = `${vLabel} (${app.versionCode})`;
@@ -369,7 +428,20 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     initMotion();
+    applyTheme(themePref);
     hydrateLiveManifest();
+
+    const colorMedia = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+    if (colorMedia && colorMedia.addEventListener) {
+      colorMedia.addEventListener('change', () => {
+        if (themePref === 'auto') applyTheme('auto');
+      });
+    }
+
+    document.getElementById('themeToggle')?.addEventListener('click', () => {
+      const next = themePref === 'auto' ? 'dark' : themePref === 'dark' ? 'light' : 'auto';
+      applyTheme(next);
+    });
 
     document.getElementById('langToggle')?.addEventListener('click', () => {
       applyLanguage(currentLang === 'vi' ? 'en' : 'vi');
