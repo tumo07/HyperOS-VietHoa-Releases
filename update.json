@@ -1,12 +1,12 @@
 {
     "schemaVersion":  1,
     "app":  {
-                "versionCode":  101,
-                "versionName":  "1.0.1-lifeline",
-                "apkUrl":  "https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.1-lifeline/HyperOS-VietHoa-v1.0.1-lifeline-tumo07-release.apk",
-                "apkSha256":  "622b0fa48556404d4997670c588218d3ddeabe4768e6e7f801fcc81b306a1ba7",
-                "changelogVi":  "Phát hành v1.0.1-lifeline: bổ sung tự động cập nhật OTA an toàn qua Shizuku/FileProvider, Hot-Config và banner LIFELINE BUILD.",
-                "changelogEn":  "Release v1.0.1-lifeline: signed OTA in-place auto-update via Shizuku/FileProvider, Hot-Config, and LIFELINE BUILD banner.",
+                "versionCode":  102,
+                "versionName":  "1.0.2-lifeline",
+                "apkUrl":  "https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.2-lifeline/HyperOS-VietHoa-v1.0.2-lifeline-tumo07-release.apk",
+                "apkSha256":  "3cc92c20aaa59f5e98a6eadc4f45802bfcface4b2b10d6934f270c36c2a1da31",
+                "changelogVi":  "Phát hành v1.0.2-lifeline: thiết kế lại giao diện chuẩn Xiaomi HyperOS 1st-party và tự động chuyển Sáng/Tối OLED theo thiết bị.",
+                "changelogEn":  "Release v1.0.2-lifeline: Xiaomi 1st-party HyperOS UI redesign with automatic system Light/OLED Dark theme detection.",
                 "mandatory":  false
             },
     "hotConfig":  {
