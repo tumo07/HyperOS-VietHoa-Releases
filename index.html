@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HyperOS Việt Hóa · Lifeline Build bởi tumo07</title>
+  <meta name="description" content="HyperOS Việt Hóa Lifeline Build bởi tumo07: lọc .mtz theo resources.arsc, chống lag Home, giữ lịch âm và bảo vệ thông báo FCM trên Xiaomi HyperOS China ROM.">
+  <meta name="theme-color" content="#0f1f10">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="HyperOS Việt Hóa trang chủ">
+        <img src="assets/icon.png" alt="Biểu tượng ứng dụng HyperOS Việt Hóa" width="28" height="28">
+        <span>HyperOS Việt Hóa</span>
+      </a>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a href="#giao-dien" data-i18n="nav_showcase">Giao diện</a>
+        <a href="#huong-dan" data-i18n="nav_guide">Hướng dẫn</a>
+        <a href="#hoi-dap" data-i18n="nav_faq">Hỏi đáp</a>
+        <a href="#xac-minh" data-i18n="nav_verify">Xác minh</a>
+        <button id="langToggle" class="lang-btn" type="button" aria-label="Chuyển ngôn ngữ Việt hoặc Anh">EN</button>
+        <a id="navDownloadBtn" class="btn btn-accent btn-compact" href="https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.1-lifeline/HyperOS-VietHoa-v1.0.1-lifeline-tumo07-release.apk" data-i18n="nav_download">Tải APK</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero: Sentence split by a frame (adapted with strict <=2-line h1 and first-screen action) -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="container hero-stage">
+        <div class="hero-split">
+          <h1 id="heroHeading" class="hero-title">
+            <span class="split-left line-mask"><span data-line style="--i:0" data-i18n="hero_left">HyperOS</span></span>
+            <span class="hero-frame" data-open>
+              <video id="heroReelVideo" src="assets/demo-loop.mp4" poster="assets/screens/screen-auto.png" muted autoplay loop playsinline preload="metadata" width="480" height="1120" aria-label="Bản ghi 5 màn hình HyperOS Việt Hóa trên Xiaomi MIX Fold 4"></video>
+            </span>
+            <span class="split-right line-mask"><span data-line style="--i:1" data-i18n="hero_right">Việt Hóa</span></span>
+          </h1>
+        </div>
+
+        <div class="hero-meta">
+          <p class="hero-lead" data-load style="--d:360ms" data-i18n="hero_lead">
+            LIFELINE BUILD bởi tumo07: Việt hóa sạch cho HyperOS China ROM, lọc gói .mtz chống lag Home và bảo vệ thông báo FCM. Không bảo đảm hỗ trợ lâu dài.
+          </p>
+          <div class="hero-actions" data-load style="--d:440ms">
+            <a id="heroDownloadBtn" class="btn btn-accent" href="https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.1-lifeline/HyperOS-VietHoa-v1.0.1-lifeline-tumo07-release.apk">
+              <span data-i18n="cta_download">Tải APK v1.0.1-lifeline</span>
+            </a>
+            <a class="link-plain" href="#xac-minh" data-i18n="cta_verify">Xác minh SHA-256</a>
+          </div>
+          <p class="hero-spec" data-load style="--d:520ms">
+            <span id="liveVersionMeta">v1.0.1-lifeline (101) · HotConfig v1 · 2,55 MB · Android 7–15</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Showcase — Live demo with controls -->
+    <section id="giao-dien" class="section section-bg" aria-labelledby="showcaseTitle">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="showcaseTitle" class="section-heading" data-reveal data-i18n="showcase_title">Thực thi trên máy thật</h2>
+          <p class="section-desc" data-reveal data-i18n="showcase_desc">
+            Kiểm thử trực tiếp trên Xiaomi MIX Fold 4 (24072PX77C). Chuyển tab hoặc bật tắt bộ lọc bên dưới để xem cơ chế tối ưu hoạt động thế nào.
+          </p>
+        </div>
+
+        <div class="demo-panel" data-reveal>
+          <div class="demo-left" data-ui>
+            <div class="demo-toolbar" role="tablist" aria-label="Các màn hình ứng dụng HyperOS Việt Hóa">
+              <button class="demo-tab is-active" type="button" role="tab" aria-selected="true" data-screen="auto" data-i18n="tab_auto">Tự động</button>
+              <button class="demo-tab" type="button" role="tab" aria-selected="false" data-screen="mtz" data-i18n="tab_mtz">Theme MTZ</button>
+              <button class="demo-tab" type="button" role="tab" aria-selected="false" data-screen="locale" data-i18n="tab_locale">Ngôn ngữ</button>
+              <button class="demo-tab" type="button" role="tab" aria-selected="false" data-screen="notif" data-i18n="tab_notif">Thông báo</button>
+              <button class="demo-tab" type="button" role="tab" aria-selected="false" data-screen="bridge" data-i18n="tab_bridge">Cầu nối</button>
+            </div>
+            <div class="demo-stage-grid">
+              <figure class="demo-screen-wrap">
+                <img id="demoMainScreen" src="assets/screens/screen-auto.png" alt="Giao diện ứng dụng HyperOS Việt Hóa trên màn hình 1080x2520" width="640" height="1493" loading="lazy">
+              </figure>
+              <div class="demo-readout">
+                <h3 id="demoScreenTitle" data-i18n="demo_screen_title_auto">Pipeline 8 bước khép kín</h3>
+                <p id="demoScreenNote" data-i18n="demo_screen_note_auto">Kiểm tra chữ ký libvhguard.so, sao lưu locale gốc, tối ưu .mtz theo resources.arsc rồi đồng bộ trực tiếp vào MIUI/theme/.data/ qua Shizuku.</p>
+                <div class="readout-metrics">
+                  <div class="metric-item" data-reveal>
+                    <span class="metric-label" data-i18n="metric_modules">Module giữ lại</span>
+                    <strong id="metricModules" class="metric-value">14 / 20</strong>
+                  </div>
+                  <div class="metric-item" data-reveal>
+                    <span class="metric-label" data-i18n="metric_pruned">Khóa ARSC cắt bỏ</span>
+                    <strong id="metricPruned" class="metric-value">358 khóa dư</strong>
+                  </div>
+                  <div class="metric-item" data-reveal>
+                    <span class="metric-label" data-i18n="metric_guard">Trạng thái bảo vệ</span>
+                    <strong id="metricGuard" class="metric-value">TRUSTED (0x0)</strong>
+                  </div>
+                </div>
+                <a class="link-plain" href="#xac-minh" data-i18n="demo_link">Kiểm tra chữ ký bản cài</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-right" data-ui>
+            <div class="control-row">
+              <label for="ctlGlobal" data-i18n="ctl_global">Loại module Global gây lag</label>
+              <input id="ctlGlobal" type="checkbox" checked>
+            </div>
+            <div class="control-row">
+              <label for="ctlArsc" data-i18n="ctl_arsc">Lọc theo resources.arsc máy</label>
+              <input id="ctlArsc" type="checkbox" checked>
+            </div>
+            <div class="control-row">
+              <label for="ctlLunar" data-i18n="ctl_lunar">Giữ khóa lịch âm đầu tiên</label>
+              <input id="ctlLunar" type="checkbox" checked>
+            </div>
+            <div class="control-row">
+              <label for="ctlFold" data-i18n="ctl_fold">Chuẩn hóa JPEG cho Fold/Pad</label>
+              <input id="ctlFold" type="checkbox" checked>
+            </div>
+            <div class="control-row">
+              <label for="ctlFcm" data-i18n="ctl_fcm">FCMGuard MIT Watchdog</label>
+              <input id="ctlFcm" type="checkbox" checked>
+            </div>
+            <div class="control-row">
+              <label for="ctlTheme" data-i18n="ctl_theme">ThemeGuard chống hoàn gốc</label>
+              <input id="ctlTheme" type="checkbox" checked>
+            </div>
+            <div class="control-row">
+              <label for="ctlOta" data-i18n="ctl_ota">OTA pm install -r + HotConfig</label>
+              <input id="ctlOta" type="checkbox" checked>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: How It Works — Run-in column (paired with real captures across grid to prevent empty half) -->
+    <section id="huong-dan" class="section section-black" aria-labelledby="howTitle">
+      <div class="container how-grid">
+        <div class="how-rail">
+          <h2 id="howTitle" class="section-heading sticky-heading" data-reveal data-i18n="how_title">Quy trình cài và cứu thông báo</h2>
+          <p class="section-desc" data-reveal data-i18n="how_sub">
+            Chạy sạch trên máy chưa mở khóa bootloader nhờ Shizuku UID 2000 và bộ phân tích resources.arsc trực tiếp trên điện thoại.
+          </p>
+        </div>
+
+        <ol class="run-in-list">
+          <li class="run-in-stage" data-reveal>
+            <p class="run-in-copy">
+              <strong data-i18n="how_1_lead">Bước đầu, chuẩn bị quyền kết nối.</strong>
+              <span data-i18n="how_1_body">Cài APK HyperOS Việt Hóa từ nút tải phía trên và bật Shizuku qua Gỡ lỗi không dây để cấp quyền shell UID 2000 mà không cần root.</span>
+            </p>
+            <figure class="evidence-frame" data-reveal>
+              <img src="assets/screens/screen-bridge.png" alt="Màn hình Cầu nối Shizuku và kiểm tra toàn vẹn libvhguard.so" width="640" height="1493" loading="lazy">
+            </figure>
+          </li>
+
+          <li class="run-in-stage" data-reveal>
+            <p class="run-in-copy">
+              <strong data-i18n="how_2_lead">Tiếp theo, lọc sạch gói giao diện .mtz.</strong>
+              <span data-i18n="how_2_body">Chọn các tệp .mtz nguồn. Công cụ tự bỏ framework-res và com.miui.core gây khựng trang chủ, đối chiếu chuỗi trong APK thật trên máy và đóng gói preview JPEG chuẩn Fold/Pad.</span>
+            </p>
+            <figure class="evidence-frame" data-reveal>
+              <img src="assets/screens/screen-mtz.png" alt="Màn hình Tối ưu và Nạp gói .MTZ vào Chủ đề" width="640" height="1493" loading="lazy">
+            </figure>
+          </li>
+
+          <li class="run-in-stage" data-reveal>
+            <p class="run-in-copy">
+              <strong data-i18n="how_3_lead">Sau đó, chuyển ngôn ngữ và chặn chữ Ả Rập.</strong>
+              <span data-i18n="how_3_body">Đặt system_locales thành vi-VN,en-US kèm bản sao lưu tự động để hoàn nguyên một chạm, đồng thời ép tiếng Anh riêng cho Thư viện và Thời tiết bằng ArabFix.</span>
+            </p>
+            <figure class="evidence-frame" data-reveal>
+              <img src="assets/screens/screen-locale.png" alt="Màn hình Ngôn ngữ Hệ thống và ArabFix" width="640" height="1493" loading="lazy">
+            </figure>
+          </li>
+
+          <li class="run-in-stage" data-reveal>
+            <p class="run-in-copy">
+              <strong data-i18n="how_4_lead">Cuối cùng, khóa chặt thông báo và cập nhật ngầm.</strong>
+              <span data-i18n="how_4_body">Kích hoạt FCMGuard để bảo vệ danh sách MILLET_NO_RESTRICT_APP cho GMS, Zalo, Messenger và tự nhận bản cập nhật OTA mới ngay trong ứng dụng.</span>
+            </p>
+            <figure class="evidence-frame" data-reveal>
+              <img src="assets/screens/screen-notif.png" alt="Màn hình Thông báo FCMGuard và tinh chỉnh China ROM" width="640" height="1493" loading="lazy">
+            </figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Section 3: Proof — Quiet wordmark row -->
+    <section id="minh-bach" class="proof-band" aria-label="Các thành phần kỹ thuật lõi">
+      <div class="container proof-row" data-reveal>
+        <span class="proof-intro" data-i18n="proof_intro">Thành phần lõi sạch</span>
+        <ul class="proof-names">
+          <li>libvhguard.so</li>
+          <li>ArscKeyParser</li>
+          <li>FCMGuard MIT</li>
+          <li>Shizuku UID 2000</li>
+          <li>ThemeGuard</li>
+          <li>HotConfig OTA</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 4: FAQ — Accordion of filled tiles -->
+    <section id="hoi-dap" class="section section-bg" aria-labelledby="faqTitle">
+      <div class="container faq-grid">
+        <div class="faq-side">
+          <h2 id="faqTitle" class="section-heading sticky-heading" data-reveal data-i18n="faq_title">Câu hỏi thường gặp</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-tile" name="vh-faq" open data-reveal>
+            <summary>
+              <span data-i18n="faq_1_q">Tại sao mã nguồn giữ private nhưng bản cài đặt lại miễn phí?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-body">
+              <p data-i18n="faq_1_a">Giữ kho mã nguồn ở chế độ riêng tư và gắn bộ bảo vệ C++17 libvhguard.so giúp ngăn kẻ xấu đổi tên thương hiệu rồi chèn mã độc phát tán lại cho người dùng. Bạn vẫn có thể tự kiểm tra SHA-256 của tệp APK bên dưới trước khi cài.</p>
+            </div>
+          </details>
+
+          <details class="faq-tile" name="vh-faq" data-reveal>
+            <summary>
+              <span data-i18n="faq_2_q">Nhãn LIFELINE BUILD có ý nghĩa gì?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-body">
+              <p data-i18n="faq_2_a">Đây là bản viết mới hoàn toàn bởi tumo07 nhằm duy trì công cụ Việt hóa và cứu thông báo HyperOS sau khi công cụ cũ ngừng hỗ trợ. Dự án không thu thập dữ liệu và không cam kết bảo hành hay hỗ trợ lâu dài.</p>
+            </div>
+          </details>
+
+          <details class="faq-tile" name="vh-faq" data-reveal>
+            <summary>
+              <span data-i18n="faq_3_q">Cập nhật tự động (OTA) có làm mất cài đặt hoặc phải gỡ bản cũ không?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-body">
+              <p data-i18n="faq_3_a">Không. Khi có bản mới trên kênh phát hành chính thức, ứng dụng kiểm tra đúng chữ ký SHA-256 của tumo07 rồi nâng cấp đè tại chỗ bằng Shizuku pm install -r hoặc trình cài đặt Android, giữ nguyên toàn bộ bản sao lưu ngôn ngữ và cấu hình.</p>
+            </div>
+          </details>
+
+          <details class="faq-tile" name="vh-faq" data-reveal>
+            <summary>
+              <span data-i18n="faq_4_q">Có thể flash ROM HyperOS trực tiếp lên giả lập MuMu Player không?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-body">
+              <p data-i18n="faq_4_a">Không thể. ROM HyperOS chính hãng (như Xiaomi MIX Fold 4 goku) được biên dịch riêng cho phần cứng Qualcomm ARM64 với HAL di động, còn giả lập PC như MuMu Player 12 chạy nhân Linux x86_64. MuMu chỉ dùng lớp dịch libhoudini để chạy và kiểm tra APK Android, không thể boot system image HyperOS ARM64.</p>
+            </div>
+          </details>
+
+          <details class="faq-tile" name="vh-faq" data-reveal>
+            <summary>
+              <span data-i18n="faq_5_q">Vì sao lần mở đầu tiên Android báo ứng dụng nhắm SDK cũ (targetSdk 22)?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-body">
+              <p data-i18n="faq_5_a">HyperOS chỉ cho phép các ứng dụng targetSdk 22 có quyền WRITE_SETTINGS được phép ghi danh sách MILLET_NO_RESTRICT_APP để cứu thông báo FCM. Đây là cơ chế chuẩn giống dự án mã nguồn mở MIT ReedGAOOO/FCMGuard-HyperOS.</p>
+            </div>
+          </details>
+
+          <details class="faq-tile" name="vh-faq" data-reveal>
+            <summary>
+              <span data-i18n="faq_6_q">Máy khóa bootloader hoặc dùng Xiaomi MIX Fold 4 / Pad có chạy được không?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-body">
+              <p data-i18n="faq_6_a">Chạy bình thường. Tất cả bước tối ưu .mtz, nạp vào MIUI/theme/.data/, đặt locale và cấp quyền nền chỉ cần Shizuku qua Gỡ lỗi không dây, không đòi hỏi mở khóa bootloader hay root. Trình xuất preview JPEG cũng hỗ trợ sẵn MIUIThemeManagerHD trên máy gập và máy tính bảng.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Live SHA-256 Verifier & Closing Statement (A sentence with a blank) -->
+    <section id="xac-minh" class="section section-black verify-section" aria-labelledby="verifyHeading">
+      <div class="container">
+        <div class="verify-statement" data-reveal>
+          <h2 id="verifyHeading" class="verify-headline">
+            <span data-i18n="verify_prefix">Xác minh</span>
+            <label class="inline-picker" for="apkFileInput">
+              <input id="apkFileInput" class="sr-only" type="file" accept=".apk,application/vnd.android.package-archive">
+              <span id="pickedFileName" data-i18n="verify_pick">tệp .apk</span>
+            </label>
+            <span data-i18n="verify_mid">với</span>
+            <button id="copyShaBtn" class="inline-action" type="button" aria-label="Sao chép mã SHA-256 chính thức" data-i18n="verify_copy">SHA-256</button>
+          </h2>
+          <p class="verify-explain" data-i18n="verify_explain">
+            Tính toán trực tiếp hàm băm SHA-256 trong trình duyệt (không tải tệp lên máy chủ) để bảo đảm APK bạn tải về trùng khớp hoàn toàn với bản phát hành chính thức.
+          </p>
+        </div>
+
+        <div class="verify-details" data-reveal>
+          <div class="verify-row">
+            <span class="verify-label" data-i18n="verify_apk_label">Mã SHA-256 bản phát hành chính thức:</span>
+            <code id="expectedApkSha">622b0fa48556404d4997670c588218d3ddeabe4768e6e7f801fcc81b306a1ba7</code>
+          </div>
+          <div class="verify-row">
+            <span class="verify-label" data-i18n="verify_cert_label">Chứng chỉ ký RSA-4096 (SHA-256):</span>
+            <code>8709811e0215f04e150492c3e0e9b1d9f8be5c15e1031cfcb1b17694e774736d</code>
+          </div>
+          <p id="verifyOutput" class="verify-result" aria-live="polite" data-i18n="verify_idle">
+            Chọn tệp APK ở nút phía trên hoặc kéo thả tệp vào khung này để kiểm tra.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Section 6: Footer of tiles -->
+  <footer class="site-footer">
+    <div class="container footer-board">
+      <div class="footer-row-top">
+        <div class="footer-tile tile-statement" data-reveal>
+          <p class="tile-lead" data-i18n="footer_stmt">Bản tiếp nối cộng đồng sạch cho HyperOS China ROM.</p>
+          <p class="tile-legal" data-i18n="footer_legal">LIFELINE BUILD bởi tumo07. Không bảo đảm hỗ trợ lâu dài. Thành phần theo dõi FCM dùng lại cơ chế theo giấy phép MIT của ReedGAOOO/FCMGuard-HyperOS.</p>
+        </div>
+        <div class="footer-tile tile-nav" data-reveal>
+          <ul class="tile-links">
+            <li><a href="#top" data-i18n="footer_top">Đầu trang</a></li>
+            <li><a href="#giao-dien" data-i18n="nav_showcase">Giao diện</a></li>
+            <li><a href="#huong-dan" data-i18n="nav_guide">Hướng dẫn</a></li>
+            <li><a href="#hoi-dap" data-i18n="nav_faq">Hỏi đáp</a></li>
+            <li><a href="update.json">update.json</a></li>
+          </ul>
+        </div>
+        <div class="footer-tile tile-meta" data-reveal>
+          <p class="tile-label" data-i18n="footer_channel_lbl">Kênh phát hành</p>
+          <p id="footerVersionText" class="tile-text">v1.0.1-lifeline (101)</p>
+          <p class="tile-text">HyperOS 2 / 3 · SDK 24–35</p>
+        </div>
+        <div class="footer-tile tile-repo" data-reveal>
+          <p class="tile-label" data-i18n="footer_repo_lbl">Kho phát hành nhị phân</p>
+          <a class="tile-link-big" href="https://github.com/tumo07/HyperOS-VietHoa-Releases/releases">HyperOS-VietHoa-Releases</a>
+        </div>
+      </div>
+
+      <div class="footer-row-bottom">
+        <div class="footer-tile tile-wordmark" data-reveal>
+          <span class="footer-brand">HyperOS Việt Hóa</span>
+        </div>
+        <a id="footerDownloadTile" class="footer-tile tile-accent-cta" href="https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.1-lifeline/HyperOS-VietHoa-v1.0.1-lifeline-tumo07-release.apk" data-reveal>
+          <span class="tile-cta-label" data-i18n="footer_download_cta">Tải APK mới nhất</span>
+          <svg class="cta-arrow" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+            <path d="M12 36L36 12M18 12H36V30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
