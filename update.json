@@ -1,16 +1,16 @@
 {
     "schemaVersion":  1,
     "app":  {
-                "versionCode":  102,
-                "versionName":  "1.0.2-lifeline",
-                "apkUrl":  "https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.2-lifeline/HyperOS-VietHoa-v1.0.2-lifeline-tumo07-release.apk",
-                "apkSha256":  "3cc92c20aaa59f5e98a6eadc4f45802bfcface4b2b10d6934f270c36c2a1da31",
-                "changelogVi":  "Phát hành v1.0.2-lifeline: thiết kế lại giao diện chuẩn Xiaomi HyperOS 1st-party và tự động chuyển Sáng/Tối OLED theo thiết bị.",
-                "changelogEn":  "Release v1.0.2-lifeline: Xiaomi 1st-party HyperOS UI redesign with automatic system Light/OLED Dark theme detection.",
+                "versionCode":  103,
+                "versionName":  "1.0.3-lifeline",
+                "apkUrl":  "https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.3-lifeline/HyperOS-VietHoa-v1.0.3-lifeline-tumo07-release.apk",
+                "apkSha256":  "2df321ccf53b1f9dd139d1522ee4eec3916386c8a37f5d75437b4655910695d2",
+                "changelogVi":  "Phát hành v1.0.3-lifeline: tự nhận diện máy gập/Pad \u0026 phiên bản HyperOS 1/2/3, kho theme cộng đồng xác minh SHA-256, tăng độ bền toàn app.",
+                "changelogEn":  "Release v1.0.3-lifeline: foldable/pad and HyperOS 1/2/3 auto-detection, SHA-256 verified community theme catalog, app-wide resilience hardening.",
                 "mandatory":  false
             },
     "hotConfig":  {
-                      "configVersion":  1,
+                      "configVersion":  2,
                       "extraExcludedGlobalModules":  [
 
                                                      ],
@@ -24,7 +24,109 @@
 
                                                ],
                       "mtzCatalog":  [
-
+                                         {
+                                             "url":  "https://raw.githubusercontent.com/caotu2k5/hypervh_test_v3/main/Waterfall_lite_test_version_3.mtz",
+                                             "id":  "caotu-waterfall-v3",
+                                             "version":  "3.0",
+                                             "notes":  "Gói rút gọn nhẹ máy, giữ Lịch Âm + Roboto-Fallback font, tương thích rộng HyperOS 1/2/3.",
+                                             "author":  "caotu2k5 (Hyper 14)",
+                                             "hyperOsVersions":  [
+                                                                     "OS1",
+                                                                     "OS2",
+                                                                     "OS3"
+                                                                 ],
+                                             "sha256":  "32f3835ea6cd731536759130cf2b2f3ff5f4f393ba366c2fa4388d93d5a2e386",
+                                             "recommended":  true,
+                                             "deviceTypes":  [
+                                                                 "phone",
+                                                                 "fold",
+                                                                 "pad"
+                                                             ],
+                                             "title":  "Waterfall Lite v3 · Tiếng Việt Toàn Diện + Font",
+                                             "sizeBytes":  7807420
+                                         },
+                                         {
+                                             "url":  "https://raw.githubusercontent.com/caotu2k5/hypervh/main/Ti%E1%BA%BFng%20Vi%E1%BB%87t%20%E1%BB%A9ng%20d%E1%BB%A5ng%20h%E1%BB%87%20th%E1%BB%91ng%20-%20OS%203.mtz",
+                                             "id":  "caotu-os3-sys",
+                                             "version":  "3.1",
+                                             "notes":  "45+ module ứng dụng hệ thống đầy đủ (nên chạy qua trình Tối ưu ARSC để tránh lag).",
+                                             "author":  "caotu2k5 (Hyper 14)",
+                                             "hyperOsVersions":  [
+                                                                     "OS2",
+                                                                     "OS3"
+                                                                 ],
+                                             "sha256":  "91b5a4bbb4c50001afb8108d22e8f1ac34ef2d629b4b888e2381c13b71ae425f",
+                                             "recommended":  false,
+                                             "deviceTypes":  [
+                                                                 "phone",
+                                                                 "fold",
+                                                                 "pad"
+                                                             ],
+                                             "title":  "HyperVH Full · Ứng dụng hệ thống (OS 3 / OS 2)",
+                                             "sizeBytes":  7191219
+                                         },
+                                         {
+                                             "url":  "https://raw.githubusercontent.com/caotu2k5/hypervh/main/Ti%E1%BA%BFng%20Vi%E1%BB%87t%20giao%20di%E1%BB%87n%20-%20OS3.mtz",
+                                             "id":  "caotu-os3-ui",
+                                             "version":  "3.1",
+                                             "notes":  "Gói SystemUI + framework-res tinh gọn, có thể gộp chung cùng gói ứng dụng hệ thống.",
+                                             "author":  "caotu2k5 (Hyper 14)",
+                                             "hyperOsVersions":  [
+                                                                     "OS2",
+                                                                     "OS3"
+                                                                 ],
+                                             "sha256":  "9c30149c418bdf6e3e9545cb9d5c93514e4e9f243c7a8ac15f7aa67a61bebd13",
+                                             "recommended":  false,
+                                             "deviceTypes":  [
+                                                                 "phone",
+                                                                 "fold",
+                                                                 "pad"
+                                                             ],
+                                             "title":  "HyperVH Full · Giao diện SystemUI (OS 3 / OS 2)",
+                                             "sizeBytes":  5530737
+                                         },
+                                         {
+                                             "url":  "https://raw.githubusercontent.com/caotu2k5/hypervh_lite_test_v2/main/Waterfall_lite_test_version_2.mtz",
+                                             "id":  "caotu-waterfall-v2",
+                                             "version":  "2.0",
+                                             "notes":  "Phù hợp HyperOS 1 / HyperOS 2 ổn định cao, đầy đủ Lịch Âm \u0026 mod pin/đồng hồ.",
+                                             "author":  "caotu2k5 (Hyper 14)",
+                                             "hyperOsVersions":  [
+                                                                     "OS1",
+                                                                     "OS2"
+                                                                 ],
+                                             "sha256":  "70fbad7f49cdcfd61192b6ea2c8b4724e4023ce7f7aab9e0c584090580cf0929",
+                                             "recommended":  false,
+                                             "deviceTypes":  [
+                                                                 "phone",
+                                                                 "fold",
+                                                                 "pad"
+                                                             ],
+                                             "title":  "Waterfall Lite v2 · Bản nhẹ ổn định (OS 1 / OS 2)",
+                                             "sizeBytes":  7588385
+                                         },
+                                         {
+                                             "url":  "https://raw.githubusercontent.com/caotu2k5/hypervh/main/Roboto-Fallback-VF.mtz",
+                                             "id":  "caotu-roboto-vf",
+                                             "version":  "1.0",
+                                             "notes":  "Gói font biến thiên Roboto sửa lỗi dấu tiếng Việt trên MIUI 14 \u0026 HyperOS 1/2/3.",
+                                             "author":  "caotu2k5 / MIUI",
+                                             "hyperOsVersions":  [
+                                                                     "MIUI14",
+                                                                     "OS1",
+                                                                     "OS2",
+                                                                     "OS3"
+                                                                 ],
+                                             "sha256":  "caa71b35fbf3cd964d4bc32902d1fcefdaebc504e834798fb38193cca0793a18",
+                                             "recommended":  true,
+                                             "deviceTypes":  [
+                                                                 "phone",
+                                                                 "fold",
+                                                                 "pad"
+                                                             ],
+                                             "title":  "Roboto-Fallback VF · Font Tiếng Việt chuẩn",
+                                             "sizeBytes":  1711167
+                                         }
                                      ]
                   }
 }

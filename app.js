@@ -4,12 +4,12 @@
   const FALLBACK_MANIFEST = {
     schemaVersion: 1,
     app: {
-      versionCode: 102,
-      versionName: '1.0.2-lifeline',
-      apkUrl: 'https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.2-lifeline/HyperOS-VietHoa-v1.0.2-lifeline-tumo07-release.apk',
-      apkSha256: '3cc92c20aaa59f5e98a6eadc4f45802bfcface4b2b10d6934f270c36c2a1da31',
-      changelogVi: 'Phát hành v1.0.2-lifeline: thiết kế lại giao diện chuẩn Xiaomi HyperOS 1st-party và tự động chuyển Sáng/Tối OLED theo thiết bị.',
-      changelogEn: 'Release v1.0.2-lifeline: Xiaomi 1st-party HyperOS UI redesign with automatic system Light/OLED Dark theme detection.'
+      versionCode: 103,
+      versionName: '1.0.3-lifeline',
+      apkUrl: 'https://github.com/tumo07/HyperOS-VietHoa-Releases/releases/download/v1.0.3-lifeline/HyperOS-VietHoa-v1.0.3-lifeline-tumo07-release.apk',
+      apkSha256: '2df321ccf53b1f9dd139d1522ee4eec3916386c8a37f5d75437b4655910695d2',
+      changelogVi: 'Phát hành v1.0.3-lifeline: tự nhận diện máy gập/Pad & phiên bản HyperOS 1/2/3, kho theme cộng đồng xác minh SHA-256, tăng độ bền toàn app.',
+      changelogEn: 'Release v1.0.3-lifeline: foldable/pad and HyperOS 1/2/3 auto-detection, SHA-256 verified community theme catalog, app-wide resilience hardening.'
     },
     hotConfig: { configVersion: 1 }
   };
@@ -41,7 +41,7 @@
       hero_left: 'HyperOS',
       hero_right: 'Việt Hóa',
       hero_lead: 'LIFELINE BUILD bởi tumo07: Việt hóa sạch cho HyperOS China ROM với giao diện chuẩn Xiaomi 1st-party tự nhận Dark Mode, lọc .mtz chống lag Home và bảo vệ thông báo FCM. Không bảo đảm hỗ trợ lâu dài.',
-      cta_download: 'Tải APK v1.0.2-lifeline',
+      cta_download: 'Tải APK v1.0.3-lifeline',
       cta_verify: 'Xác minh SHA-256',
       showcase_title: 'Thực thi trên máy thật',
       showcase_desc: 'Kiểm thử trực tiếp trên Xiaomi MIX Fold 4 (24072PX77C) cả chế độ Sáng lẫn Tối OLED. Chuyển tab hoặc bật tắt bộ lọc bên dưới để xem cơ chế tối ưu hoạt động thế nào.',
@@ -97,7 +97,7 @@
       hero_left: 'HyperOS',
       hero_right: 'Viet Hoa',
       hero_lead: 'LIFELINE BUILD by tumo07: clean Xiaomi 1st-party localization with automatic Light/OLED Dark theme detection, on-device resources.arsc pruning, and FCM watchdog protection. Support is not guaranteed.',
-      cta_download: 'Download APK v1.0.2-lifeline',
+      cta_download: 'Download APK v1.0.3-lifeline',
       cta_verify: 'Verify SHA-256',
       showcase_title: 'Verified on hardware',
       showcase_desc: 'Tested on a Xiaomi MIX Fold 4 profile (24072PX77C) in both Light and OLED Dark modes. Switch tabs or toggle filters below to inspect real behavior.',
@@ -323,7 +323,7 @@
 
       const meta = document.getElementById('liveVersionMeta');
       const hotVer = hot && hot.configVersion ? hot.configVersion : 1;
-      if (meta) meta.textContent = `${vLabel} (${app.versionCode}) · HotConfig v${hotVer} · 2,56 MB · Android 7–15`;
+      if (meta) meta.textContent = `${vLabel} (${app.versionCode}) · HotConfig v${hotVer} · 2,58 MB · Android 7–15`;
 
       const footerVer = document.getElementById('footerVersionText');
       if (footerVer) footerVer.textContent = `${vLabel} (${app.versionCode})`;
